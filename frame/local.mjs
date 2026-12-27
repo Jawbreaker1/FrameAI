@@ -1,0 +1,14 @@
+import {streamMirror} from './mirror.mjs';
+import {identify,landmark,consider,readScene} from '../adapters/identify.mjs';
+import {serve} from '../server.mjs';
+import {lastCall} from '../core/last-call.mjs';
+import {fileURLToPath} from 'node:url';
+import {activeWifi} from '../core/presence.mjs';
+import {companionMemory} from '../core/memory.mjs';
+import {captureView,companionRoutes} from './vision.mjs';
+import {startDog} from './dog.mjs';
+const memory=companionMemory(fileURLToPath(new URL('../data/',import.meta.url)));
+const journal=lastCall(fileURLToPath(new URL('../state/',import.meta.url)));
+const app=await serve({journal,streamMirror,readScene,startDog,memory,wifi:activeWifi,identify,landmark,consider,capture:captureView,port:8765,device:'standalone',route:companionRoutes()});
+console.log('FRAMEAI_READY');
+for (const signal of ['SIGINT','SIGHUP','SIGTERM']) process.once(signal,()=>app.close());

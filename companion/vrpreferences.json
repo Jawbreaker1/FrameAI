@@ -1,0 +1,7 @@
+{
+  "steam_frame": {
+    "preferResolution": 2160,
+    "preferMinRefreshRate": 120,
+    "preferHalfFramerate": false
+  }
+}

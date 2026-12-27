@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FrameAI · Companion</title>
+  <link rel="icon" type="image/svg+xml" href="/bosse.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/vision.css">
+  <script type="module" src="/vision.mjs"></script>
+</head>
+<body data-device="standalone" data-grant="FRAMEAI_GRANT">
+  <main>
+    <header>
+      <div class="brand"><img width="34" height="34" src="/bosse.svg" alt="">FrameAI <span>Companion</span></div>
+      <a id="back" href="/">Till Assistant</a>
+    </header>
+    <section>
+      <div class="top">
+        <span class="mic" id="view">Bildtagning av</span>
+        <span class="mic" id="mic">Mikrofon av</span>
+      </div>
+      <div class="preview">
+        <div id="guide">
+          <svg width="68" height="68" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+            <path d="M7 21V10h12m26 0h12v11M7 43v11h12m26 0h12V43"/><circle cx="32" cy="32" r="11"/>
+          </svg>
+          <h1 id="title">Vad ser jag?</h1>
+          <p id="help">Kontrollera att du ser rummet i färg med Arcturus. En stillbild tas av SteamVR-vyn. Menyer kan komma med.</p>
+        </div>
+        <img hidden id="image" alt="Bilden som du kan välja att dela med Codex">
+      </div>
+      <div class="buttons">
+        <button id="take" class="primary">Ta bild om 5 sekunder</button>
+        <button id="send" class="primary" hidden>Skicka bilden till Codex</button>
+        <button id="talk" hidden>Prata vidare</button>
+        <button id="end" hidden>Släng bild</button>
+      </div>
+      <div id="status" role="status">Förhandsvisningen stannar i headsetet. Bara du kan välja att skicka bilden.</div>
+      <p id="answer" aria-live="polite"></p>
+    </section>
+    <footer>Steam Frame · Bildtest <span>En bild åt gången · Ingen inspelning</span></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FrameAI · Assistant</title>
+  <link rel="icon" type="image/svg+xml" href="/bosse.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><img width="34" height="34" src="/bosse.svg" alt="">FrameAI <span>Assistant</span></div>
+      <span class="tag">Steam Frame · Rösttest</span><button hidden id="companion">Bildprov</button>
+    </header>
+    <section id="sofa" hidden>
+      <div class="top">
+        <h2>Companion · <span id="petName">Bosse</span></h2>
+        <label class="gaze-switch"><input id="gaze" type="checkbox" role="switch"> Ögonspårning <strong id="gazeChoice">Av</strong></label>
+      </div>
+      <div id="gazeState" role="status">Av · Du kan slå på blicken när som helst. Blicken stannar på Frame.</div>
+      <div class="pet-controls">
+        <label>Samtalsspråk <select id="language"><option value="sv">Svenska</option><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="pt">Português</option><option value="ja">日本語</option><option value="zh">中文</option><option value="ko">한국어</option><option value="ar">العربية</option></select></label>
+        <label>Röst <select id="voice"><option>Cedar</option><option>Ash</option><option>Verse</option><option>Echo</option><option>Marin</option></select></label>
+        <label>Humor <select id="style"><option value="A">Familj</option><option value="B">Vuxen kompis</option><option value="C">Frispråkig</option><option value="D" selected>Extrem</option></select></label>
+        <label>Min <select id="face"><option value="0">Automatisk</option><option value="5">Visa alla</option><option value="1">Lugn</option><option value="2">Glad</option><option value="3">Skeptisk</option><option value="4">Arg</option><option value="6">Neutral</option></select></label>
+        <label>Styrka <select id="intensity"><option value=".3">30 %</option><option value=".65">65 %</option><option value=".85" selected>85 %</option><option value="1">100 %</option></select></label>
+      </div>
+      <div class="pet-controls">
+        <label>Kropp <select id="bodyAction"><option value="0">Sitt</option><option value="1">Stå</option><option value="2">Gå en bit</option><option value="6">Kom hit</option><option value="3">Nosa</option><option value="4">Lekbuga</option><option value="5">Ligg</option><option value="7">Visa magen</option><option value="8">Klia bakom örat</option></select></label>
+        <button id="quiet">Visa hunden tyst</button>
+        <button id="talk" class="primary">Prata med hunden</button>
+        <label>Gos <select id="petArea"><option value="1">Huvudet</option><option value="2">Ryggen</option><option value="3">Rumpan</option><option value="4">Svansen</option><option value="5">Magen</option></select></label>
+        <button id="stroke" disabled>Klappa</button>
+        <label for="haptics">Vibration <select id="haptics" title="Känn andning, hjärtslag och päls när du klappar med en kontroll"><option value="0">Av</option><option value="1">Svag</option><option value="2" selected>Normal</option><option value="3">Stark</option></select></label>
+        <span id="strokeHint" role="status"></span>
+        <button id="center" disabled>Placera framför mig</button>
+      </div>
+      <div class="toy-row">
+        <button id="roomTrial">Starta Bosse i rumsläge (tyst)</button>
+        <span id="roomStatus" role="status">Startar hunden direkt · 3 min · Ingen mikrofon eller bilddelning</span>
+        <span id="roomHelp" hidden></span>
+      </div>
+      <p class="hint">Slå på Room View i SteamVR. Tryck en gång på rumsknappen och stäng Steam-menyn för att se hunden. Prova på fri, plan yta inom spelområdet. Bosse ser inga hinder.</p>
+      <div class="toy-row">
+        <button id="teddy">Visa hund och nalle tyst</button>
+        <span id="toyState" role="status">Startar utan mikrofon eller kamera.</span>
+      </div>
+      <div class="pet-controls">
+        <label>Självständighet <select id="initiative"><option value="0">Enbart svar</option><option value="1">Reaktioner</option><option value="2">Egna aktiviteter</option><option value="3" selected>Även minnen</option></select></label>
+        <label>Ta till orda <select id="attention"><option value="0">Aldrig</option><option value="1">Sällan</option><option value="2" selected>Ibland</option><option value="3">Ofta</option></select></label>
+        <label>Hundljud <select id="sounds"><option value="0">Av</option><option value=".48">Lågt</option><option value=".84" selected>Normalt</option><option value="1">Tydligt</option></select></label>
+        <label><input id="spatial" type="checkbox" checked> 3D-ljud</label>
+        <span id="soundPosition" role="status">Röst och hundljud under samtal</span>
+        <button id="peace" disabled>Lugn i 5 min</button>
+      </div>
+      <div class="pet-controls">
+        <label><input id="sight" type="checkbox" checked> Dela min vy med Codex under samtalet</label>
+        <label><input id="recent" type="checkbox" checked> Synminne · upp till 6 s i RAM. Tätare bilder under och strax efter tal. Valda utsnitt och upp till 18 detaljgranskningar per samtal, eller 96 utspridda med tidslinje.</label>
+        <label><input id="extraFilter" type="checkbox"> Extra brusfilter i rösttjänsten · kan dämpa TV och andra röster men också delar av ditt tal. Lokal brusreducering begärs alltid.</label>
+        <label><input id="autoSwap" type="checkbox" checked> Automatisk omkoppling vid långsamma svar eller upprepade språkfel med Djupare samtal. Senaste replikerna följer med till Codex. Högst tre försök per samtal.</label>
+        <label><input id="reflect" type="checkbox" checked> Djupare samtal · GPT-6.3 Astra får korta utdrag från högst sex samtalsvändor via Codex och valda minnen vid Även minnen. Högst 72 analyser per samtal. Inga extra bilder eller webbsökningar.</label>
+        <label><input id="curiosity" type="checkbox" checked> Egen nyfikenhet · samtal, valda minnen och delad vy hos Codex. Upp till två egna webbsökningar per samtal, även om gemensamma ämnen.</label>
+        <label><input id="explore" type="checkbox" checked> Utforska rummet · titta, närma sig och fråga. Upp till 18 egna bedömningar med delad vy. Kräver delad vy, egen nyfikenhet och automatisk blick.</label>
+        <label><input id="weather" type="checkbox" checked> Egna vädertankar · känd ort delas med Codex för webbsökning, högst en gång i timmen</label>
+        <label><input id="autoLook" type="checkbox" checked> Automatisk blick · titta mot en TV med bild · högst 6 extra bildkontroller med Codex per samtal</label>
+        <div class="hint">Prova ”Titta på lådan”, ”Vi tittar på TV tillsammans” eller ”Titta på mig”. Kräver delad vy. Riktningen uppskattas från bilden.</div>
+        <label><input id="room" type="checkbox"> Lär dig rummet under samtalet · upp till 8 extra bildtolkningar via Codex</label>
+        <span id="viewState" role="status">Syn av</span>
+      </div>
+      <div class="hint">Valt samtalsspråk ligger kvar. Vill du byta under samtalet, be om ett nytt språk och bekräfta när han frågar.</div>
+      <div class="hint">Prata öppnar mikrofonen. Med syn på skickas stillbilder av rummet och synliga fönster vid tal och bildfrågor samt ungefär var sjätte sekund i vila. För att identifiera ett föremål kan Codex granska samma bild separat. För rumsminnet, håll en möbel mitt i bilden några sekunder. Riktningar är ungefärliga och glöms lokalt när synen stängs av. Gul symbol i AR visar delning. Grön mikrofon visar röstläge. Stoppa eller B avslutar båda. Tyst läge delar inget.</div>
+      <div class="hint">Lägg handen med kontrollen mot Bosse för att klappa. Tryck en gång per kli medan handen ligger kvar. Stäng Steam-menyn för att ge hunden fokus. A flyttar hunden framför dig. Säg ”kom hit”, ”lägg dig” eller ”gissa vad jag visar”. Sökfrågor går till Codex.</div>
+      <div id="reactionState" role="status"></div>
+      <div id="thought" role="status"></div>
+      <div id="visionJob" role="status"></div>
+      <div class="hint">Tryck ↓ på vänster kontroll för nallen. Med Frames egna knappbindningar fungerar även X på höger. Sikta på nallen och håll inne avtryckaren för att ta den. Släpp vid nosen så kan han ta den igen. Kräver kontrollfokus i SteamVR.</div>
+      <div id="bodyStatus" role="status"></div>
+      <div id="identityState" role="status"></div>
+      <div class="pet-controls">
+        <label><input id="activity" type="checkbox" checked> Tidslinje för det vi gör tillsammans · korta anteckningar i RAM, extra Codex-kvot</label>
+        <button id="pauseActivity" disabled>Pausa och behåll</button>
+        <button id="resumeActivity" hidden>Fortsätt med rösten</button>
+      </div>
+      <details id="activityPanel">
+        <summary>Vår tidslinje · <span id="activityCount">Tom</span></summary>
+        <div class="hint">Korta anteckningar i RAM. Med din Codex-inloggning sammanfattas valda repliker och, med synminne, bildtolkningar. Högst 96 av vardera per samtal. Det kan dra mer abonnemangskvot. Anteckningarna är tidigare ledtrådar som kan vara fel.</div>
+        <div class="hint">Paus eller bruten anslutning behåller anteckningarna i 15 minuter i appen. Fortsätt med rösten för att återuppta. Stoppa, stäng eller starta nytt för att tömma. Stäng av bilddelning för att glömma synanteckningarna. Rensning återkallar inte redan delade uppgifter.</div>
+        <button id="clearActivity" disabled>Rensa tidslinjen</button>
+        <div id="activityRows"></div>
+      </details>
+      <div id="traceControls" hidden>
+        <label><input id="traceOn" type="checkbox" checked> Felsökningslogg på Frame · spara senaste Bosse-samtalets text, tider och tekniska händelser. Inget ljud eller bilder. Separat från minnen.</label>
+        <button id="clearTrace" class="small">Radera loggen</button> <span id="traceInfo" role="status"></span>
+      </div>
+      <details id="memoryPanel">
+        <summary>Våra minnen · <span id="memoryInfo">Läser …</span></summary>
+        <fieldset id="memoryControls">
+          <label><input type="checkbox" id="memoryOn"> Spara och använd minnen med Codex</label>
+          <div class="hint">Korta anteckningar på Frame. De senaste 24 delas i nästa samtal med hunden. Av pausar sparande och användning. Tid räknas från dagen minnet skapades. Rätta eller radera efter samtalet.</div>
+          <div class="pet-controls">
+            <label>Hundens namn <input id="nameInput" maxlength="30" size="18" autocomplete="off"></label>
+            <button type="button" id="saveName">Spara namn</button>
+            <button type="button" id="resetName">Återställ till Bosse</button>
+          </div>
+          <div class="hint">Säg ”Jag döper dig till Sigge” eller ”Vi är i Malmö”. Lägg till ”kom ihåg det här nätet” för att minnas orten på detta wifi. Använd ett fast nät. Namn och kopplade orter sparas tills du raderar dem. Namnet och aktuell ort delas med Codex i samtalet. Nätverksuppgiften stannar på Frame.</div>
+          <div id="placeRows"></div>
+          <div class="pet-controls" id="memoryPolicy"></div>
+          <div class="hint">Med Upplevelser sparas även senaste samtalets tid, bekräftad klapp och ankomst samt en kort notis på Frame. Upp till 24 extra sammanfattningar via Codex av högst sex korta repliker åt gången. Notisen delas med Codex i nästa samtal och ersätts när du pratar igen.</div>
+          <div id="visitRow"></div>
+          <div id="memoryRows"></div>
+          <button id="wipe">Rensa alla …</button>
+          <span id="confirmWipe" hidden>Glöm namn, orter och alla anteckningar? <button id="forget">Ja, rensa</button> <button id="keep">Behåll</button></span>
+        </fieldset>
+      </details>
+      <small>Modell · Feral Motion. Ljud · <a href="https://freesound.org/people/iainmccurdy/sounds/640743/">Dog Sounds</a> av iainmccurdy (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) och <a href="https://freesound.org/people/klangfabrik/sounds/434049/">dog growls</a> av klangfabrik (CC0). Klippta och nivåanpassade.</small>
+      <details id="contextSources"><summary>Bakgrundskällor och sökningar</summary><div id="sourceRows"></div></details>
+      <button id="abortSearch">Släpp sökningarna</button><div id="searchBox" hidden><div id="searchRows" role="status"></div></div>
+      <div id="petStatus" role="status"></div>
+    </section>
+    <section class="voice">
+      <div class="top">
+        <label for="mode" class="sr">Välj röstläge</label>
+        <select id="mode">
+          <option value="codex">Codex · Samtal</option>
+          <option value="quick">Codex · Snabbt svar</option>
+          <option value="loop">Lokal ljudloop</option>
+        </select>
+        <span class="mic" id="mic">Mikrofon av</span>
+      </div>
+      <canvas id="wave" height="108" width="750" aria-hidden="true"></canvas>
+      <h1 id="state" aria-live="polite">Redo för samtal</h1>
+      <p id="connection">Frånkopplad</p>
+      <div class="buttons">
+        <button id="start" class="primary">Starta</button>
+        <button id="cancel" disabled>Avbryt svar</button>
+        <button id="stop" disabled>Stoppa</button>
+      </div>
+      <p class="hint" id="hint"></p>
+      <div role="alert" id="problem"></div>
+    </section>
+    <div class="grid">
+      <section>
+        <h2>Samtal</h2>
+        <div id="chat" role="log"><p class="empty">Prova att fråga ”Hur mycket RAM är ledigt?” och följ upp medan mätningen pågår.</p></div>
+      </section>
+      <aside>
+        <section>
+          <h2><span id="ramTitle">Ledigt RAM på PC</span> <button class="small" id="ram" disabled>Mät lokalt</button></h2>
+          <strong id="value">–</strong>
+          <p id="job">Windows · Skrivskyddad mätning</p>
+        </section>
+        <section>
+          <h2>Svarstid</h2>
+          <table>
+            <thead><tr><th>Typ</th><th>Antal</th><th>Median</th><th>p95</th></tr></thead>
+            <tbody>
+              <tr><td>Dialog</td><td id="n0">0</td><td id="mid0">–</td><td id="p0">–</td></tr>
+              <tr><td>RAM</td><td id="n1">0</td><td id="mid1">–</td><td id="p1">–</td></tr>
+              <tr><td>Avbrott</td><td id="n2">0</td><td id="mid2">–</td><td id="p2">–</td></tr>
+            </tbody>
+          </table>
+          <p id="split">Senaste svar · –</p>
+          <p id="queue"></p>
+          <p id="switchStatus"></p>
+          <p>Dialog och RAM mäts till första ljud i datorn. Avbrott mäts från talstart till bekräftad tömning av ljudbufferten. Alla tider i ms.</p>
+        </section>
+      </aside>
+    </div>
+    <footer>FrameAI · Steam Frame-projektet <span>Lokalt gränssnitt · 127.0.0.1</span><button class="small" id="shutdown">Stäng testservern</button></footer>
+  </main>
+</body>
+</html>

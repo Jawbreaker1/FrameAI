@@ -1,0 +1,22 @@
+{
+  "name": "frameai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "probe": "node probe.mjs",
+    "bosse:package": "node frame/package-app.mjs",
+    "bosse:setup": "node frame/bosse-setup.mjs",
+    "bosse:build": "node companion/dog.mjs build --bosse",
+    "test": "node --test test/*.test.mjs",
+    "loop": "node test/browser.mjs loop",
+    "live": "node test/browser.mjs live"
+  },
+  "dependencies": {
+    "ws": "8.23.4"
+  }
+}

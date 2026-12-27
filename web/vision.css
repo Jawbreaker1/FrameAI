@@ -1,0 +1,17 @@
+[hidden]{display:none!important}
+main{width:min(980px,94%)}
+header{margin:18px 0}
+a{color:var(--green);font-size:18px;font-weight:600;padding:10px 0}
+section{text-align:center}
+.preview{display:grid;place-items:center;min-height:clamp(210px,41vh,460px);background:#0b141f;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:16px}
+#guide{max-width:48ch;padding:12px}
+#guide svg{color:var(--green)}
+#help,.mic,#status{font-size:17px}
+#status{color:var(--dim)}
+#answer{font-size:21px;color:var(--text);max-height:17vh;overflow:auto}
+#answer:empty{display:none}
+#image{width:100%;height:auto;max-height:47vh;object-fit:contain}
+.buttons{margin:18px 0}
+button{font-size:18px}
+#end{color:#ffbcb3}
+#title.count{font-size:68px;font-variant-numeric:tabular-nums;color:#ffca81}
