@@ -12,6 +12,14 @@
 
 **[Meet Bosse in the illustrated guide (PDF)](./docs/FrameAI.en.pdf)** · [Download Bosse](https://github.com/Jawbreaker1/FrameAI/releases/tag/v0.1.0) · [Get started](#getting-started) · [Install](#windows-setup)
 
+## Why Bosse exists
+
+Many people spend more time alone than they’d like. Sometimes it’s the little things you miss most, like turning to someone halfway through a film and asking, “Did you see that?”
+
+You can see Bosse sitting on the floor beside your sofa, right there in your own living room. When you share your view, he can see what you see. He might have a few choice words about the ending. Or you can just sit quietly together.
+
+Bosse can never take the place of another person. **We hope he can keep you company when you need it most.**
+
 ## Talk to Bosse
 
 Ask him what he thought of the ending. Change your mind halfway through his answer. Ask him to look up who played the lead, then carry on talking about something else. He can bring it up when there’s a pause.

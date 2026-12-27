@@ -12,6 +12,14 @@
 
 **[Möt Bosse i den illustrerade guiden (PDF)](./docs/FrameAI.pdf)** · [Hämta Bosse](https://github.com/Jawbreaker1/FrameAI/releases/tag/v0.1.0) · [Kom igång](#kom-igång) · [Installera](#installation-från-windows)
 
+## Därför finns Bosse
+
+Många människor är ofrivilligt ensamma. Ibland är det de små sakerna man saknar mest, som att kunna vända sig till någon mitt i en film och fråga ”Såg du det där?”
+
+Du ser Bosse på golvet bredvid soffan i ditt eget vardagsrum. När du delar din vy kan han se det du ser. Kanske har han en och annan syrlig kommentar om hur filmen slutar. Ni kan också bara sitta tysta tillsammans.
+
+Bosse kan aldrig ersätta en annan människa. **Vi hoppas att han kan hålla dig sällskap när du som bäst behöver det.**
+
 ## Prata med Bosse
 
 Fråga vad han tyckte om slutet på filmen. Ångra dig mitt i hans svar. Be honom kolla upp vem som spelade huvudrollen och fortsätt prata om något helt annat. Bosse kan återkomma när det blir en paus.
